@@ -1,0 +1,192 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--reader-bg);
+  color: var(--reader-ink);
+  font: var(--ui-size)/1.45 var(--font-ui);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+:focus-visible {
+  outline: var(--rule) solid var(--accent);
+  outline-offset: var(--rule);
+}
+.reader,
+.status {
+  width: min(100%, var(--layout-max));
+  margin: auto;
+}
+.status {
+  padding: var(--page-gutter);
+}
+header {
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 auto;
+  margin: auto;
+  max-width: var(--layout-max);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-m);
+  background: var(--reader-bg);
+  transition: transform var(--move-time);
+}
+header.hidden:not(:focus-within) {
+  transform: translateY(-100%);
+}
+.icon,
+.tools {
+  width: var(--control);
+  height: var(--control);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 0;
+}
+svg {
+  width: var(--icon);
+  height: var(--icon);
+}
+.chapter {
+  overflow-wrap: break-word;
+  padding: var(--chapter-top) var(--page-gutter) max(var(--chapter-top), 85dvh);
+  font: calc(var(--reader-text-body-size) * var(--reader-zoom))/var(
+      --reader-text-line
+    )
+    var(--font-book);
+}
+.chapter-number {
+  color: var(--reader-secondary);
+  font: var(--ui-size) var(--font-book);
+}
+h1 {
+  font-size: calc(var(--reader-text-heading-size) * var(--reader-zoom));
+  line-height: var(--heading-line);
+  margin: var(--space-s) 0 var(--space-l);
+}
+.chapter p {
+  margin: 0 0 var(--paragraph-gap);
+}
+.tools {
+  position: fixed;
+  bottom: max(var(--page-gutter), env(safe-area-inset-bottom));
+  right: max(
+    var(--page-gutter),
+    calc((100% - var(--layout-max)) / 2 + var(--page-gutter))
+  );
+  border: var(--rule) solid var(--reader-line);
+  border-radius: var(--round);
+  background: var(--panel-bg);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+  font: var(--tools-type) var(--font-book);
+}
+dialog {
+  color: var(--reader-ink);
+  background: var(--panel-bg);
+  border: 0;
+  padding: var(--page-gutter);
+  overflow: auto;
+  max-width: min(100%, var(--layout-max));
+}
+dialog::backdrop {
+  background: var(--overlay);
+}
+.sheet {
+  width: 100%;
+  max-height: var(--panel-max);
+  inset: auto 0 0;
+  margin: auto auto 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding-bottom: max(var(--page-gutter), env(safe-area-inset-bottom));
+}
+.drawer {
+  inset: 0 auto 0 max(0px, calc((100vw - var(--layout-max)) / 2));
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(var(--drawer-width), calc(var(--layout-max) * 0.88));
+  margin: 0;
+}
+.panel-title,
+.setting,
+.stepper,
+.next {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+.panel-title,
+.setting {
+  justify-content: space-between;
+}
+h2 {
+  font: bold var(--panel-title) var(--font-book);
+  margin: 0;
+}
+.panel-title {
+  margin-bottom: var(--space-m);
+}
+.list-row,
+.setting {
+  width: 100%;
+  min-height: var(--control);
+  text-align: start;
+  padding: var(--space-s) 0;
+  border-bottom: var(--rule) solid var(--reader-line);
+}
+.book-title,
+[aria-current="page"] {
+  color: var(--accent);
+}
+.book-title {
+  font-weight: bold;
+}
+.bookmark {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-s);
+}
+.bookmark small {
+  grid-column: 1/-1;
+  color: var(--reader-secondary);
+}
+.stepper {
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+}
+.next {
+  color: var(--accent);
+  font: var(--ui-size) var(--font-ui);
+  margin-block: var(--space-l);
+  padding: var(--space-m) 0;
+}
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] {
+    animation: rise var(--move-time) ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header {
+    transition: none;
+  }
+}

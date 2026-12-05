@@ -1,0 +1,70 @@
+@font-face {
+  font-family: "PT Serif";
+  src: url("/fonts/Regular.ttf");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PT Serif";
+  src: url("/fonts/Bold.ttf");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PT Serif";
+  src: url("/fonts/Italic.ttf");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --layout-base: 320;
+  --layout-max: 1280px;
+  --unit: calc(min(100vw, var(--layout-max)) / var(--layout-base));
+  --font-book: "PT Serif", Georgia, serif;
+  --font-ui: system-ui, sans-serif;
+  --reader-bg: #f8f5ed;
+  --reader-ink: #29271f;
+  --reader-secondary: #6b6458;
+  --reader-line: #dcd5c7;
+  --panel-bg: #fdfaf3;
+  --accent: #735532;
+  --accent-soft: #eee6d7;
+  --overlay: rgb(30 26 20 / 28%);
+  --reader-text-body-size: calc(19 * var(--unit));
+  --reader-text-heading-size: calc(32 * var(--unit));
+  --reader-text-line: 1.6;
+  --heading-line: 1.15;
+  --ui-size: calc(15 * var(--unit));
+  --small-size: calc(13 * var(--unit));
+  --tools-type: calc(18 * var(--unit));
+  --panel-title: calc(21 * var(--unit));
+  --page-gutter: calc(20 * var(--unit));
+  --control: calc(44 * var(--unit));
+  --icon: calc(19 * var(--unit));
+  --header-height: calc(48 * var(--unit));
+  --chapter-top: calc(76 * var(--unit));
+  --paragraph-gap: calc(15 * var(--unit));
+  --space-s: calc(6 * var(--unit));
+  --space-m: calc(12 * var(--unit));
+  --space-l: calc(24 * var(--unit));
+  --rule: var(--unit);
+  --radius: calc(16 * var(--unit));
+  --round: 50%;
+  --panel-max: 90dvh;
+  --drawer-width: 88%;
+  --move-time: 160ms;
+  --reader-zoom: 1;
+  --shadow: 0 var(--space-s) var(--space-l) rgb(40 33 20 / 10%);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --reader-bg: #222322;
+  --reader-ink: #e6e1d7;
+  --reader-secondary: #b4afa3;
+  --reader-line: #484940;
+  --panel-bg: #2b2c28;
+  --accent: #dcc4a0;
+  --accent-soft: #393a32;
+  --overlay: rgb(0 0 0 / 52%);
+}

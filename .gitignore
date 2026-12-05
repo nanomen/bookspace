@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/books/*/
+public/books/catalog.local.json
+.venv/
