@@ -41,7 +41,10 @@ export function ReaderPage() {
   const [failed, setFailed] = useState(false);
   const theme = useReader((s) => s.theme);
   useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    const pageColor = getComputedStyle(root).getPropertyValue("--reader-bg").trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", pageColor);
   }, [theme]);
   useEffect(() => {
     readCatalog()
