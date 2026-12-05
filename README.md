@@ -44,5 +44,5 @@ python3 scripts/import_book.py /tmp/bookspace-desire --id desire-of-ages
 
 ## Демоверсия для GitHub Pages
 
-Команда `npm run build:pages` создаёт `dist-pages/` для адреса `/bookspace-preview/`.
+Команда `npm run build:pages` создаёт `dist-pages/` для адреса `/bookspace/`.
 В публикацию входят демоглавы из `preview/books/` и шрифты PT Serif. Прямые ссылки на главы используют hash-маршрутизацию и открываются со статического хостинга.
