@@ -24,7 +24,11 @@ for i, (title, start) in enumerate(toc):
             for line in block.get("lines", []):
                 x, y, _, _ = line["bbox"]
                 spans = line["spans"]
-                text = "".join(s["text"] for s in spans).strip()
+                # Some marginal page references share a line with the final body span.
+                text = "".join(
+                    s["text"] for s in spans
+                    if not (s["bbox"][0] >= 456 and re.fullmatch(r"\s*\[\d+\]\s*", s["text"]))
+                ).strip()
                 if not text or y < 64 or (text.isdigit() and y > 730):
                     continue
                 if page_number == start and all("Bold" in s["font"] for s in spans):
