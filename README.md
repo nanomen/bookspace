@@ -41,3 +41,8 @@ python3 scripts/import_book.py /tmp/bookspace-desire --id desire-of-ages
 ## Сборка и VPS
 
 `npm run build` собирает приложение и локальные книги в `dist/`. В `deploy/nginx.conf.example` приведён виртуальный хост с HTTP Basic Auth для сайта и всех статических файлов. Укажите пути к сборке, файлу htpasswd и TLS-сертификату для адреса VPS. Создайте файл паролей командой `htpasswd -c /etc/nginx/bookspace.htpasswd reader` при первоначальной установке. Для обновления существующего файла опустите `-c`. Проверьте конфигурацию через `nginx -t` перед перезагрузкой.
+
+## Демоверсия для GitHub Pages
+
+Команда `npm run build:pages` создаёт `dist-pages/` для адреса `/bookspace-preview/`.
+В публикацию входят демоглавы из `preview/books/` и шрифты PT Serif. Прямые ссылки на главы используют hash-маршрутизацию и открываются со статического хостинга.

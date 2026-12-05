@@ -4,12 +4,15 @@ export type Book = { id: string; title: string; author: string };
 export type Chapter = { id: string; title: string; file: string };
 export type Block = { id: string; markdown: string };
 
+const booksRoot = import.meta.env.BASE_URL + "books/";
+
 export async function readCatalog(): Promise<Book[]> {
-  const res = await fetch("/books/catalog.local.json", { cache: "no-cache" });
-  if (res.ok && res.headers.get("content-type")?.includes("json"))
-    return res.json();
-  if (!res.ok && res.status !== 404) throw new Error("Каталог недоступен");
-  const base = await fetch("/books/catalog.json");
+  if (import.meta.env.MODE !== "pages") {
+    const res = await fetch(booksRoot + "catalog.local.json", { cache: "no-cache" });
+    if (res.ok && res.headers.get("content-type")?.includes("json")) return res.json();
+    if (!res.ok && res.status !== 404) throw new Error("Каталог недоступен");
+  }
+  const base = await fetch(booksRoot + "catalog.json");
   if (!base.ok) throw new Error("Каталог недоступен");
   return base.json();
 }
@@ -18,7 +21,7 @@ export async function readBook(
   id: string,
   signal: AbortSignal,
 ): Promise<Chapter[]> {
-  const res = await fetch("/books/" + encodeURIComponent(id) + "/book.json", {
+  const res = await fetch(booksRoot + encodeURIComponent(id) + "/book.json", {
     signal,
   });
   if (!res.ok) throw new Error("Не удалось открыть оглавление");
@@ -32,7 +35,7 @@ export function useChapter(book: string, chapter: Chapter) {
     const controller = new AbortController();
     async function load() {
       const res = await fetch(
-        "/books/" +
+        booksRoot +
           encodeURIComponent(book) +
           "/" +
           encodeURIComponent(chapter.file),

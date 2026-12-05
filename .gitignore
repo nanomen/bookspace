@@ -3,3 +3,4 @@ dist/
 public/books/*/
 public/books/catalog.local.json
 .venv/
+dist-pages/
