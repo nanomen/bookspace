@@ -9,13 +9,14 @@ parser = argparse.ArgumentParser()
 parser.add_argument("source", type=Path)
 parser.add_argument("--id", required=True)
 parser.add_argument("--limit", type=int)
+parser.add_argument("--library", type=Path, default=Path(__file__).resolve().parents[1] / "public/books")
 args = parser.parse_args()
 if not re.fullmatch(r"[a-z0-9-]+", args.id):
     parser.error("Use lowercase letters, digits or hyphens for the book id.")
 if args.limit is not None and args.limit < 1:
     parser.error("--limit must be positive")
 
-root = Path(__file__).resolve().parents[1] / "public/books"
+root = args.library
 destination = root / args.id
 destination.mkdir(parents=True, exist_ok=True)
 book = json.loads((args.source / "book.json").read_text())
